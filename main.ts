@@ -17,7 +17,7 @@ if (line.length < 1 || line.length > MAX_ENTRY_CHARS) {
 
 // Fail loudly rather than write a bad entry: one clean line, unpadded,
 // keeping the concrete detail that makes the twist land.
-if (line.trim() !== line || line.includes("\n") || line.includes("  ")) {
+if (line.trim() !== line || line.includes("\n") || line.includes("\t") || line.includes("  ")) {
   throw new Error("entry must be a single clean line, unpadded");
 }
 for (const required of ["dreamed", "approved the budget", "version where we don't"]) {
